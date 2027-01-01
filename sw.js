@@ -1,0 +1,4 @@
+const version='lifeos-1798792027581',paths=["./","./index.html","./space.html","./sky.png","./app.webmanifest","./192.png","./512.png","./assets/index-BJG5dZQz.css","./assets/index-BtOZ68Lt.js"];
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(paths)));
+self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('lifeos-')&&k!==version).map(k=>caches.delete(k)))));
+self.onfetch=e=>{if(e.request.method==='GET'&&paths.some(p=>new URL(p,self.location.href).href===e.request.url))e.respondWith(caches.match(e.request).then(hit=>hit||fetch(e.request)))}
